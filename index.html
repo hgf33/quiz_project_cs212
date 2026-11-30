@@ -7,20 +7,23 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+    <!-- R Added Settings button to send to a new page-->
+    <button id="settings-toggle" type="button">Settings</button>
+
     <div class="main-menu">
         
         <h1>Welcome to the Quiz Project!</h1>
 
         <h2>Instructions: Please Select one of the Quizes Below!</h2>
 
-        <div><button class="quiz-math">Math Quiz</button></div>
+        <div class="quiz-option"><button class="quiz-math" data-quiz="Math Quiz">Math Quiz</button><span class="best-score" data-quiz-key="math">Best: 0/10</span></div>
 
-        <div><button class="quiz-cs">Computer Science Quiz</button></div>
+        <div class="quiz-option"><button class="quiz-cs" data-quiz="Computer Science Quiz">Computer Science Quiz</button><span class="best-score" data-quiz-key="cs">Best: 0/10</span></div>
 
-        <div><button class="quiz-physics">Physics Quiz</button></div>
+        <div class="quiz-option"><button class="quiz-physics" data-quiz="Physics Quiz">Physics Quiz</button><span class="best-score" data-quiz-key="physics">Best: 0/10</span></div>
 
-        <div><button class="quiz-history">American History Quiz</button></div>
+        <div class="quiz-option"><button class="quiz-history" data-quiz="American History Quiz">American History Quiz</button><span class="best-score" data-quiz-key="history">Best: 0/10</span></div>
 
         <h3>Good Luck!</h3>
         

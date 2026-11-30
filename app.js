@@ -272,6 +272,7 @@ let gotAsnwer = '';
 let currentQuestion = 0;
 let number = 0;
 let bestScore = 0;
+let timerInterval = null;
 
 // ---MAIN FUNCTION--- //
 
@@ -282,10 +283,59 @@ let bestScore = 0;
 // that variable is then stored in the local storge so the data will not get lost if the page refreshes or goes to another page
 // then the quiz page is then opened
 $(document).ready(function() {
-    $(".main-menu button").on("click", function() {
-        clickedQuiz = $(this).text();
+    if ($("#timer").length) {
+        applyTimerStyle(localStorage.getItem("quizTimerStyle") || "classic");
+        timer();
+    }
+
+    $("#settings-toggle").on("click", function() {
+        window.location.href = "./quiz/settings.html";
+    });
+
+    // R added a style option for the timer between dark mode and light and saves it in the storage so the user can choose between the two.
+
+    if ($(".timer-style-option").length) {
+        const savedTimerStyle = localStorage.getItem("quizTimerStyle") === "dark" ? "dark" : "classic";
+        localStorage.setItem("quizTimerStyle", savedTimerStyle);
+        $(".timer-style-option").each(function() {
+            $(this).attr("aria-pressed", String($(this).attr("data-timer-style") === savedTimerStyle));
+        });
+    }
+
+    $(".main-menu .best-score").each(function() {
+        const quizType = $(this).attr("data-quiz-key");
+        const savedBestScore = Number(localStorage.getItem("bestScore_" + quizType));
+        $(this).text("Best: " + (savedBestScore || 0) + "/10");
+    });
+
+    $(".timer-style-option").on("click", function() {
+        const timerStyle = $(this).attr("data-timer-style");
+        localStorage.setItem("quizTimerStyle", timerStyle);
+        $(".timer-style-option").attr("aria-pressed", "false");
+        $(this).attr("aria-pressed", "true");
+    });
+
+    // R reset function upon click, to locally remove the scores from all quizes
+    $("#reset-scores").on("click", function() {
+        ["math", "cs", "physics", "history"].forEach(function(quizType) {
+            localStorage.removeItem("bestScore_" + quizType);
+        });
+
+        $(".main-menu .best-score").text("Best: 0/10");
+    });
+
+    $(".main-menu button[data-quiz]").on("click", function() {
+        clickedQuiz = $(this).attr("data-quiz");
         console.log(clickedQuiz);
         localStorage.setItem("clickedQuiz", clickedQuiz);
+        number = 0;
+        answers = [];
+        questionNumber = [];
+        currentQuestion = 0;
+        correctAnswers = 0;
+        localStorage.removeItem("number");
+        localStorage.removeItem("answers");
+        localStorage.removeItem("finalCorrectAnswers");
         window.location.href = "./quiz/index.html";
     })
 });
@@ -330,13 +380,15 @@ $(".quiz div").on("click", function() {
         }
         else{
             finalCorrectAnswers = checkForCorrectAnswers(quiz);
+            const quizType = quizes[quiz].typeOfQuiz;
+            const savedBestScore = Number(localStorage.getItem("bestScore_" + quizType)) || 0;
 
-            if(bestScore <= finalCorrectAnswers){
+            if(savedBestScore <= finalCorrectAnswers){
                 bestScore = finalCorrectAnswers;
-                localStorage.setItem("bestScore", bestScore);
+                localStorage.setItem("bestScore_" + quizType, bestScore);
             }
 
-            console.log(localStorage.getItem("bestScore"))
+            console.log(localStorage.getItem("bestScore_" + quizType))
 
             console.log("You got " + finalCorrectAnswers + "/10");
             localStorage.setItem("finalCorrectAnswers", finalCorrectAnswers)
@@ -357,6 +409,7 @@ $(".submit div").on("click", function() {
         alert("All questions are not answered. Please answer every question to submit your quiz");
     }
     else{
+        clearInterval(timerInterval);
         finalCorrectAnswers = Number(localStorage.getItem("finalCorrectAnswers"));
         console.log(finalCorrectAnswers);
         window.location.href = "./results.html";
@@ -368,7 +421,11 @@ $(".submit div").on("click", function() {
 
 // this section shows the user their total score and the best score in the result screen
 $("#score").text(Number(localStorage.getItem("finalCorrectAnswers")));
-$(".bestScore").text(Number(localStorage.getItem("bestScore")));
+const resultQuizIndex = findQuiz(localStorage.getItem("clickedQuiz"));
+if(resultQuizIndex !== "unknown") {
+    const resultQuizType = quizes[resultQuizIndex].typeOfQuiz;
+    $(".bestScore").text(Number(localStorage.getItem("bestScore_" + resultQuizType)) || 0);
+}
 
 // if the user presses the "try again' button, then the user will be sent to the same quiz they recently did"
 $(".restart").on("click", function() {
@@ -486,6 +543,8 @@ function checkForCorrectAnswers(findQuiz) {
     answers = saved.split(":::");
     }
 
+    correctAnswers = 0;
+
     for (let i = 0; i < quizes[findQuiz].questions.length; i++) {
         if(answers[i] === quizes[findQuiz].questions[questionNumber[i]].correct) {
             correctAnswers++;
@@ -495,16 +554,60 @@ function checkForCorrectAnswers(findQuiz) {
     return correctAnswers;
 }
 
-// function called timer
-// Sets the base timer to 5 minutes and start counting down and runs a function whenever the time is up, made by Riley
+function applyTimerStyle(style) {
+    const timerDisplay = document.getElementById("timer");
+    if (!timerDisplay) {
+        return;
+    }
+
+    timerDisplay.classList.remove("timer-style-dark", "timer-style-ocean");
+    if (style === "dark") {
+        timerDisplay.classList.add("timer-style-dark");
+    } else if (style === "ocean") {
+        timerDisplay.classList.add("timer-style-ocean");
+    }
+}
+
+// R function called timer
+// R Starts the five-minute countdown and submits the quiz when time runs out.
+// R Once as the timer also runs out, it will auto submit the result by saving all the answered and sets all the unanswered to wrong.
+// R then runs the correct function made by hugo
 function timer(){
-    var sec = 300;
-    var timer = setInterval(function(){
-        document.getElementById('timer').innerHTML = sec;
-        sec--;
-        if (sec < 0) {
-            clearInterval(timer);
-            // add something to submit the quiz, may need to test. 
+    let secondsRemaining = 300;
+    const timerDisplay = document.getElementById("timer");
+
+    const startingMinutes = Math.floor(secondsRemaining / 60);
+    const startingSeconds = secondsRemaining % 60;
+    timerDisplay.textContent =
+        String(startingMinutes).padStart(2, "0") + ":" +
+        String(startingSeconds).padStart(2, "0");
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(function() {
+        const minutes = Math.floor(secondsRemaining / 60);
+        const seconds = secondsRemaining % 60;
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (secondsRemaining === 0) {
+            clearInterval(timerInterval);
+            number = 10;
+            localStorage.setItem("number", number);
+            finalCorrectAnswers = checkForCorrectAnswers(quiz);
+            localStorage.setItem("finalCorrectAnswers", finalCorrectAnswers);
+
+            const quizType = quizes[quiz].typeOfQuiz;
+            const savedBestScore = Number(localStorage.getItem("bestScore_" + quizType)) || 0;
+            if (savedBestScore <= finalCorrectAnswers) {
+                localStorage.setItem("bestScore_" + quizType, finalCorrectAnswers);
+            }
+
+            localStorage.removeItem("answers");
+            window.location.href = "./results.html";
+            return;
         }
+
+        secondsRemaining--;
     }, 1000);
 }
