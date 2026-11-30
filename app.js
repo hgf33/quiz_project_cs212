@@ -260,79 +260,158 @@ let quizes = [
         ]
     }
 ];
-
-//Section started by Riley
-const selectedType = new URLSearchParams(window.location.search).get("type");
-const selectedQuiz = quizes.findIndex(item => item.typeOfQuiz === selectedType);
-
-let questionIndex = 0;
-
-function startQuiz() {
-    questionIndex = 0;
-    correctAnswers = 0;
-    answers = [];
-
-    $(".quiz-result").prop("hidden", true);
-    $(".quiz").show();
-    printQuiz(selectedQuiz, questionIndex);
-}
-
-$(".restart").on("click", startQuiz);
-
-$(function () {
-    // Clicking a selection button opens the quiz page with its type in the URL.
-    $(".main-menu button").on("click", function () {
-        const type = findQuiz(this.className);
-        window.location.href = "quiz/index.html?type=" + encodeURIComponent(type);
-    });
-
-    // On the quiz page, use that type to show the first question.
-    if ($(".question").length) {
-        const type = new URLSearchParams(window.location.search).get("type");
-        const quizIndex = quizes.findIndex(item => item.typeOfQuiz === type);
-
-        if (quizIndex >= 0) {
-            printQuiz(quizIndex, 0);
-        } else {
-            window.location.href = "../index.html";
-        }
-    }
-});
-// Section end
-
 //declare Variables
-let quiz = '';
+let quiz = 0;
 let correctAnswers = 0;
 let answers = [];
 let clickedQuiz = '';
+let questionNumber = [];
+let ifItClicked = false;
+let finalCorrectAnswers = 0;
+let gotAsnwer = '';
+let currentQuestion = 0;
+let number = 0;
+let bestScore = 0;
 
-//Main Function//
+// ---MAIN FUNCTION--- //
 
-clickedQuiz = $()
+// ---MAIN MENU--- // 
+
+// checks if the user has clicked the button
+// if the user has clicked the button, if checks what button it got clicked and stores it in a variable called clickedQuiz
+// that variable is then stored in the local storge so the data will not get lost if the page refreshes or goes to another page
+// then the quiz page is then opened
+$(document).ready(function() {
+    $(".main-menu button").on("click", function() {
+        clickedQuiz = $(this).text();
+        console.log(clickedQuiz);
+        localStorage.setItem("clickedQuiz", clickedQuiz);
+        window.location.href = "./quiz/index.html";
+    })
+});
+
+// this gets the clickedQuiz variable from the local storge
+    clickedQuiz = localStorage.getItem("clickedQuiz");
+    
+// ---QUIZ--- //
+
+if(currentQuestion === 0){
+    questionNumber[0] = getRandomQuestion();
+    currentQuestion = questionNumber[0];
+}
+
+    // if the clickQuiz is true, then it is used in a function called findQuiz with clickQuiz inside
+    // after it finds what quiz was clicked, the printQuiz function is then called with quiz and questionNumber which is zero at this moment
+    // it prints the quiz that you chose
+    if(clickedQuiz)
+    {
+        quiz = findQuiz(clickedQuiz);
+        printQuiz(quiz, currentQuestion);
+    }
+    
+    // this portion checks if you have not answered all the questions
+    // if not, then once you click on an answer in the printed question..it is then stored in an array
+    // then questionNumber is then incremented for the next question appears
+    // the next if function checks if all the asnwers weren't answered, if not then it prints the next question in the quiz
+    // otherwise it will give the user the final score of the quiz
+    // it will also replace the best score base on how the user did
+    // it stores the score in the localStorge, and if the user tries the test again, the score will be replaced from the user next attempt
+$(".quiz div").on("click", function() {
+    if(number !== 10) {
+        gotAsnwer = $(this).text().trim();
+        answers.push(gotAsnwer);
+        localStorage.setItem("answers", answers.join(":::"));
+        number++;
+        localStorage.setItem("number", number);
+
+        if(number !== 10) {
+            currentQuestion = getNextQuestion(quiz);
+            printQuiz(quiz, currentQuestion);
+        }
+        else{
+            finalCorrectAnswers = checkForCorrectAnswers(quiz);
+
+            if(bestScore <= finalCorrectAnswers){
+                bestScore = finalCorrectAnswers;
+                localStorage.setItem("bestScore", bestScore);
+            }
+
+            console.log(localStorage.getItem("bestScore"))
+
+            console.log("You got " + finalCorrectAnswers + "/10");
+            localStorage.setItem("finalCorrectAnswers", finalCorrectAnswers)
+            localStorage.removeItem("answers");
+
+            
+        }
+    }
+});
+
+// it checks if the user pressed the submit button
+// if the user presses the submit button without answering all of the questions, then the user will be alerted
+// otherwise it will send the user to the result screen
+$(".submit div").on("click", function() {
+    number = Number(localStorage.getItem("number"));
+
+    if(number !== 10){ 
+        alert("All questions are not answered. Please answer every question to submit your quiz");
+    }
+    else{
+        finalCorrectAnswers = Number(localStorage.getItem("finalCorrectAnswers"));
+        console.log(finalCorrectAnswers);
+        window.location.href = "./results.html";
+        localStorage.removeItem("number");
+    }
+});
+
+// ---RESULT SCREEN--- //
+
+// this section shows the user their total score and the best score in the result screen
+$("#score").text(Number(localStorage.getItem("finalCorrectAnswers")));
+$(".bestScore").text(Number(localStorage.getItem("bestScore")));
+
+// if the user presses the "try again' button, then the user will be sent to the same quiz they recently did"
+$(".restart").on("click", function() {
+    window.location.href = "./index.html";
+});
+
+// if the user presses the "main menu" button, then the user will be sent to the main menu and have options to choose what quiz they want to do
+$(".back-to-selection").on("click", function() {
+    window.location.href ="../index.html";
+});
+
+// ---FUNCTION USED--- //
 
 
-//Functions Used//
-
+// function called getRandom 
+// gets random numbers inbetween 1-4 and returns it
 function getRandom() {
   return Math.floor(Math.random() * (4 - 1 + 1)) + 1;
 }
 
-console.log(getRandom());
+function getRandomQuestion() {
+  return Math.floor(Math.random() * 10);
+}
 
+
+
+// functions called findQuiz
+// this function takes in a parameter called quizClass that takes what button the user has chosen from the main quiz menu
+// that variable then goes through the function and finds what button the user has clicked and matches it with the switch case
 function findQuiz (quizClass) {
     let value = '';
     switch (quizClass) {
-        case "quiz-math":
-            value = "math";
+        case "Math Quiz":
+            value = 0;
             break;
-        case "quiz-cs":
-            value = "cs";
+        case "Computer Science Quiz":
+            value = 1;
             break;
-        case "quiz-history":
-            value = "history";
+        case "American History Quiz":
+            value = 2;
             break;
-        case "quiz-physics":
-            value = "physics";
+        case "Physics Quiz":
+            value = 3;
             break;
         default:
             value = "unknown";
@@ -340,6 +419,9 @@ function findQuiz (quizClass) {
     return value;
 }
 
+// function called printQuiz that takes in findQuiz and i as parameters
+// in this function, it figures out and prints the quiz questions dynamically in the html quiz portion
+// the question are always in a random order due to the function getRandom
 function printQuiz(findQuiz, i) {
     let index = [];
     $(".question h1").text(quizes[findQuiz].questions[i].question);
@@ -370,22 +452,42 @@ function printQuiz(findQuiz, i) {
     }
 }
 
-// timer by Riley
-function timer(){
-    var sec = 300;
-    var timer = setInterval(function(){
-        document.getElementById('timer').innerHTML = sec;
-        sec--;
-        if (sec < 0) {
-            clearInterval(timer);
-            // add something to submit the quiz, may need to test.
-        }
-    }, 1000);
-}
+// function called getNextQuestion which takes findQuiz as a parameter
+// this function randomly sorts the question when you take the quiz
+// it checks if the number was already used. if the number was not used already then it will use that number and print the next question. it returns it.
+// otherwise it will call the function again
+function getNextQuestion(findQuiz) {
+    let randomIndexQuestion = getRandomQuestion();
+    let ifExsist = false;
 
+        for (let i = 0; i < questionNumber.length; i++) {
+            if(randomIndexQuestion === questionNumber[i]){
+                ifExsist = true;
+                break;
+            }
+        }
+
+        if(!ifExsist) {
+            questionNumber.push(randomIndexQuestion);
+            return randomIndexQuestion;
+        }
+        else{
+            return getNextQuestion(findQuiz);
+        }
+    }
+// function called checkForCorrectAnswers that takes findQuiz as a parameter
+// this function dynamcally goes through the user answers and the correct answers.
+// it compares them, if the answers matches with the correct answers, then the correctAnswers increments 1.
 function checkForCorrectAnswers(findQuiz) {
+
+    let saved = localStorage.getItem("answers");
+
+    if (saved !== null) {
+    answers = saved.split(":::");
+    }
+
     for (let i = 0; i < quizes[findQuiz].questions.length; i++) {
-        if(answers[i] === quizes[findQuiz].questions[i].correct) {
+        if(answers[i] === quizes[findQuiz].questions[questionNumber[i]].correct) {
             correctAnswers++;
         }
     }
@@ -393,7 +495,16 @@ function checkForCorrectAnswers(findQuiz) {
     return correctAnswers;
 }
 
-//function printResults() {}
-
-//function checkIfTryAgain() {}
-
+// function called timer
+// Sets the base timer to 5 minutes and start counting down and runs a function whenever the time is up, made by Riley
+function timer(){
+    var sec = 300;
+    var timer = setInterval(function(){
+        document.getElementById('timer').innerHTML = sec;
+        sec--;
+        if (sec < 0) {
+            clearInterval(timer);
+            // add something to submit the quiz, may need to test. 
+        }
+    }, 1000);
+}
