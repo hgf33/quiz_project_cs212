@@ -39,3 +39,13 @@
     box-sizing: border-box;
 }
 
+.submit button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 97%;
+    border: 2px solid black;
+    margin: 20px;
+    padding: 20px;
+}
+
