@@ -366,15 +366,27 @@ if(currentQuestion === 0){
     // otherwise it will give the user the final score of the quiz
     // it will also replace the best score base on how the user did
     // it stores the score in the localStorge, and if the user tries the test again, the score will be replaced from the user next attempt
-$(".quiz div").on("click", function() {
+    // it immedialely tells the user if the answer was correct or incorrect
+    $(".quiz div").on("click", function() {
     if(number !== 10) {
         gotAsnwer = $(this).text().trim();
         answers.push(gotAsnwer);
         localStorage.setItem("answers", answers.join(":::"));
         number++;
+
+        if(answers[number - 1] === quizes[quiz].questions[questionNumber[number - 1]].correct) {
+            console.log("Correct answer for question " + (number) + ": " + answers[number - 1]);
+            alert("The answer is correct!");
+        }
+        else {
+            console.log("Incorrect answer for question " + (number) + ": " + answers[number - 1] + ". Correct answer: " + quizes[quiz].questions[questionNumber[number - 1]].correct);
+            alert("The answer is incorrect!");
+        }
+
         localStorage.setItem("number", number);
 
         if(number !== 10) {
+            $(".number h2").text((number + 1) + "/10");
             currentQuestion = getNextQuestion(quiz);
             printQuiz(quiz, currentQuestion);
         }
@@ -391,8 +403,8 @@ $(".quiz div").on("click", function() {
             console.log(localStorage.getItem("bestScore_" + quizType))
 
             console.log("You got " + finalCorrectAnswers + "/10");
-            localStorage.setItem("finalCorrectAnswers", finalCorrectAnswers)
-            localStorage.removeItem("answers");
+            localStorage.setItem("finalCorrectAnswers", finalCorrectAnswers);
+            localStorage.setItem("questionNumber", JSON.stringify(questionNumber));
 
             
         }
@@ -404,7 +416,7 @@ $(".quiz div").on("click", function() {
 // otherwise it will send the user to the result screen
 $(".submit div").on("click", function() {
     number = Number(localStorage.getItem("number"));
-
+    
     if(number !== 10){ 
         alert("All questions are not answered. Please answer every question to submit your quiz");
     }
@@ -420,20 +432,49 @@ $(".submit div").on("click", function() {
 // ---RESULT SCREEN--- //
 
 // this section shows the user their total score and the best score in the result screen
+// it also gives the user feedback one what questiosn were wrong aqnd right and their answers and the correct asnwers
+
 $("#score").text(Number(localStorage.getItem("finalCorrectAnswers")));
 const resultQuizIndex = findQuiz(localStorage.getItem("clickedQuiz"));
 if(resultQuizIndex !== "unknown") {
     const resultQuizType = quizes[resultQuizIndex].typeOfQuiz;
+    let answers = localStorage.getItem("answers");
+
+
+    if (answers !== null) {
+        answers = answers.split(":::");
+    }
+    
+    const savedQuestions = JSON.parse(localStorage.getItem("questionNumber")) || [];
+    console.log(savedQuestions);
+    console.log(answers);
+
     $(".bestScore").text(Number(localStorage.getItem("bestScore_" + resultQuizType)) || 0);
+    
+    
+    for (let i = 0; i < savedQuestions.length; i++) {
+        const questionIndex = savedQuestions[i];
+        const questionData = quizes[resultQuizIndex].questions[questionIndex];
+        const userAnswer = answers[i];
+        const correctAnswer = questionData.correct;
+
+        const listItem = $("<li>");
+        listItem.text(`Question [${i + 1}]: ${questionData.question} | Your Answer: ${userAnswer} | Correct Answer: ${correctAnswer}`);
+        $("#corrections-list").append(listItem);
+    }
 }
 
 // if the user presses the "try again' button, then the user will be sent to the same quiz they recently did"
 $(".restart").on("click", function() {
+    localStorage.removeItem("answers");
+    localStorage.removeItem("questionNumber");
     window.location.href = "./index.html";
 });
 
 // if the user presses the "main menu" button, then the user will be sent to the main menu and have options to choose what quiz they want to do
 $(".back-to-selection").on("click", function() {
+    localStorage.removeItem("answers");
+    localStorage.removeItem("questionNumber");
     window.location.href ="../index.html";
 });
 
