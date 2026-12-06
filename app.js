@@ -61,6 +61,66 @@ let quizes = [
                 question: "What is the value of tan(45 degrees)?",
                 correct: "1",
                 incorrect: ["-1", "undefined", "0"]
+            },
+
+            {
+                question: "What is 7 * 8?",
+                correct: "56",
+                incorrect: ["48", "54", "64"]
+            },
+
+            {
+                question: "What is 15% of 200?",
+                correct: "30",
+                incorrect: ["20", "15", "25"]
+            },
+
+            {
+                question: "What is the sum of the interior angles of a triangle?",
+                correct: "180 degrees",
+                incorrect: ["90 degrees", "360 degrees", "270 degrees"]
+            },
+
+            {
+                question: "What is the slope of a line perpendicular to y = 2x + 1?",
+                correct: "-1/2",
+                incorrect: ["2", "1/2", "-2"]
+            },
+
+            {
+                question: "What is 3^4?",
+                correct: "81",
+                incorrect: ["27", "64", "12"]
+            },
+
+            {
+                question: "A prime number has exactly two positive factors.",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "Every integer is a rational number.",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "The square root of a negative real number is a real number.",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "What is the area of a square with side length 5?",
+                correct: "25",
+                incorrect: ["20", "10", "30"]
+            },
+
+            {
+                question: "What is 144 divided by 12?",
+                correct: "12",
+                incorrect: ["10", "11", "14"]
             }
         ]
     },
@@ -126,71 +186,191 @@ let quizes = [
                 question: "What output does this code produce? console.log(typeof NaN);",
                 correct: "number",
                 incorrect: ["NaN", "undefined", "object"]
+            },
+
+            {
+                question: "What data structure uses FIFO order?",
+                correct: "Queue",
+                incorrect: ["Stack", "Tree", "Graph"]
+            },
+
+            {
+                question: "What does SQL stand for?",
+                correct: "Structured Query Language",
+                incorrect: ["Simple Query Logic", "Standard Question Language", "Sequential Query List"]
+            },
+
+            {
+                question: "What is the decimal value of binary 1111?",
+                correct: "15",
+                incorrect: ["14", "16", "31"]
+            },
+
+            {
+                question: "What keyword creates a constant in JavaScript?",
+                correct: "const",
+                incorrect: ["let", "var", "static"]
+            },
+
+            {
+                question: "Which language uses a semicolon at the end of most statements?",
+                correct: "JavaScript",
+                incorrect: ["Python", "HTML", "Markdown"]
+            },
+
+            {
+                question: "A stack follows the LIFO principle.",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "HTML is a programming language.",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "Python code requires braces around every block.",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "What is Git primarily used for?",
+                correct: "Version control",
+                incorrect: ["Database storage", "Image editing", "Compiling all languages"]
+            },
+
+            {
+                question: "What does RAM stand for?",
+                correct: "Random Access Memory",
+                incorrect: ["Read Access Module", "Rapid Application Memory", "Remote Access Manager"]
             }
         ]
     },
 
     {
-        typeOfQuiz: "history",
+        typeOfQuiz: "zombies",
         questions: [
             {
-                question: "Who was the first president of the United States?",
-                correct: "George Washington",
-                incorrect: ["Thomas Jefferson", "Abraham Lincoln", "John Adams"]
+                question: "What map had a president of the United States as a playable character?",
+                correct: "Five",
+                incorrect: ["IX", "Ascension", "Classified"]
             },
 
             {
-                question: "In what year did World War II end?",
-                correct: "1945",
-                incorrect: ["1944", "1946", "1947"]
+                question: "In what date did Mob of the Dead take place in?",
+                correct: "4th of July",
+                incorrect: ["New Year's Day", "Memorial Day", "Veterans Day"]
             },
 
             {
-                question: "Who was the first man to walk on the moon?",
-                correct: "Neil Armstrong",
-                incorrect: ["Buzz Aldrin", "Michael Collins", "Yuri Gagarin"]
+                question: "Who was the person to be trapped in the MPD on the moon?",
+                correct: "Samantha Maxis",
+                incorrect: ["Edward Richtofen", "Ludvig Maxis", "H. Porter"]
             },
 
             {
-                question: "What was the name of the ship that brought the Pilgrims to America in 1620?",
-                correct: "Mayflower",
-                incorrect: ["Santa Maria", "Pinta", "Niña"]
+                question: "Shi no Numa was the first map to introduce the first wonder weapon?",
+                correct: "True",
+                incorrect: ["False"]
             },
 
             {
-                question: "Who was the first African-American president of USA?",
-                correct: "Barack Obama",
-                incorrect: ["John F. Kennedy", "Ronald Reagan", "George H.W. Bush"]
+                question: "How many maps are in Black Ops 3",
+                correct: "15",
+                incorrect: ["14", "8", "13"]
             },
 
             {
-                question: "In what year did the US civil war end?",
-                correct: "1865",
-                incorrect: ["1864", "1866", "1867"]
+                question: "What was the first zomnbies map?",
+                correct: "Natch Der Untoten",
+                incorrect: ["Die Machine", "Ashes of the Damned", "Zombies in Spaceland"]
             },
 
             {
-                question: "When was womens rights to vote passed in the US?",
-                correct: "1920",
-                incorrect: ["1919", "1921", "1922"]
+                question: "How many points does it cost to buy the mystery box normally in the treyarch series?",
+                correct: "950",
+                incorrect: ["1000", "10", "850"]
             },
 
             {
-                question: "Who was the second president of the United States?",
-                correct: "John Adams",
-                incorrect: ["Thomas Jefferson", "Abraham Lincoln", "George Washington"]
+                question: "What is the first paid map in Black Ops 4?",
+                correct: "Classified",
+                incorrect: ["Voyage of Dispair", "IX", "Blood of the Dead"]
             },
 
             {
-                question: "In what year did the American Civil War begin?",
-                correct: "1861",
-                incorrect: ["1860", "1862", "1863"]
+                question: "What game had the original Outbreak?",
+                correct: "Advanced Warfare",
+                incorrect: ["Cold War"]
             },
 
             {
-                question: "What year did the US join World War I?",
-                correct: "1917",
-                incorrect: ["1916", "1918", "1919"]
+                question: "Which Map name has 4 unique tiny maps for its gameplay?",
+                correct: "The Tortured Path",
+                incorrect: ["Outbreak", "Operation Deadbolt", "Tranzit"]
+            },
+
+            {
+                question: "Which crew is present in Tag Der Toten?",
+                correct: "Victis",
+                incorrect: ["Primis", "Ultimus", "Tempus"]
+            },
+
+            {
+                question: "Which Ghost town inspired the map Buried?",
+                correct: "Calico",
+                incorrect: ["Wittenoom", "Varosha", "Vorkuta"]
+            },
+
+            {
+                question: "Which wonder weapon has the highest headshot multiplyer?",
+                correct: "Ray Gun Mark 2",
+                incorrect: ["Scavenger", "LGM-1", "Blundergat"]
+            },
+
+            {
+                question: "Which perk allows you to fire a extra bullet?",
+                correct: "Double Tap 2.0",
+                incorrect: ["Double Tap", "Deadshot Daquiri", "Speed Cola"]
+            },
+
+            {
+                question: "What was the first wonder equipment?",
+                correct: "Monkey Bomb",
+                incorrect: ["QED", "Hell's Retriever", "EMP"]
+            },
+
+            {
+                question: "There are 3 different types of the Blundergat?",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "Perkless in Prison can be obtained by completing the Blood of the Dead main quest without perks?",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "There are 3 inifinite ammo wonder weapons in Bo7?",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "There are 3 different Nuketowns in Zombies.",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "How many melees are in Blood of the Dead?",
+                correct: "4",
+                incorrect: ["2", "3", "6"]
             }
         ]
     },
@@ -256,6 +436,66 @@ let quizes = [
                 question: "What does Static mean in physics?",
                 correct: "At rest",
                 incorrect: ["In motion", "Changing", "Constant"]
+            },
+
+            {
+                question: "What is the SI unit of power?",
+                correct: "W",
+                incorrect: ["J", "Pa", "N"]
+            },
+
+            {
+                question: "What is the formula for work?",
+                correct: "Fd",
+                incorrect: ["mv", "mgh", "1/2 mv^2"]
+            },
+
+            {
+                question: "What type of wave is sound in air?",
+                correct: "Longitudinal",
+                incorrect: ["Transverse", "Electromagnetic", "Stationary"]
+            },
+
+            {
+                question: "What is the SI unit of electric charge?",
+                correct: "C",
+                incorrect: ["A", "V", "ohm"]
+            },
+
+            {
+                question: "What is the speed of light in a vacuum?",
+                correct: "Approximately 3 x 10^8 m/s",
+                incorrect: ["Approximately 3 x 10^6 m/s", "Approximately 3 x 10^4 m/s", "Approximately 300 m/s"]
+            },
+
+            {
+                question: "An object in motion will stay in motion unless acted on by an external force.",
+                correct: "True",
+                incorrect: ["False"]
+            },
+
+            {
+                question: "Momentum is measured in joules.",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "Sound can travel through a vacuum.",
+                correct: "False",
+                incorrect: ["True"]
+            },
+
+            {
+                question: "What is acceleration?",
+                correct: "The rate of change of velocity",
+                incorrect: ["The rate of change of distance", "The amount of matter", "A change in force"]
+            },
+
+            {
+                question: "Which property is conserved in an elastic collision?",
+                correct: "Both momentum and kinetic energy",
+                incorrect: ["Only momentum", "Only kinetic energy", "Neither momentum nor kinetic energy"]
             }
         ]
     }
@@ -317,7 +557,7 @@ $(document).ready(function() {
 
     // R reset function upon click, to locally remove the scores from all quizes
     $("#reset-scores").on("click", function() {
-        ["math", "cs", "physics", "history"].forEach(function(quizType) {
+        ["math", "cs", "physics", "zombies"].forEach(function(quizType) {
             localStorage.removeItem("bestScore_" + quizType);
         });
 
@@ -368,8 +608,15 @@ if(currentQuestion === 0){
     // it stores the score in the localStorge, and if the user tries the test again, the score will be replaced from the user next attempt
     // it immedialely tells the user if the answer was correct or incorrect
     $(".quiz div").on("click", function() {
+
+    
     if(number !== 10) {
         gotAsnwer = $(this).text().trim();
+        if (gotAsnwer === "") {
+            alert("Please select an answer before proceeding.");
+            return;
+        }
+
         answers.push(gotAsnwer);
         localStorage.setItem("answers", answers.join(":::"));
         number++;
@@ -488,7 +735,7 @@ function getRandom() {
 }
 
 function getRandomQuestion() {
-  return Math.floor(Math.random() * 10);
+  return Math.floor(Math.random() * 20);
 }
 
 
@@ -505,7 +752,7 @@ function findQuiz (quizClass) {
         case "Computer Science Quiz":
             value = 1;
             break;
-        case "American History Quiz":
+        case "Zombies Quiz":
             value = 2;
             break;
         case "Physics Quiz":
@@ -523,6 +770,8 @@ function findQuiz (quizClass) {
 function printQuiz(findQuiz, i) {
     let index = [];
     $(".question h1").text(quizes[findQuiz].questions[i].question);
+    $(".quiz div").show();
+    $(".quiz div button").text("");
 
     let randomIndex = getRandom();
     index[0] = randomIndex;
@@ -586,7 +835,11 @@ function checkForCorrectAnswers(findQuiz) {
 
     correctAnswers = 0;
 
-    for (let i = 0; i < quizes[findQuiz].questions.length; i++) {
+    if (questionNumber.length === 0) {
+        questionNumber = JSON.parse(localStorage.getItem("questionNumber")) || [];
+    }
+
+    for (let i = 0; i < questionNumber.length; i++) {
         if(answers[i] === quizes[findQuiz].questions[questionNumber[i]].correct) {
             correctAnswers++;
         }
