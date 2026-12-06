@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Settings</title>
+
+    <link rel="stylesheet" href="../styles.css">
+    
+</head>
+
+<!-- added a new page for settings, cuz idk how to make popups. added buttons to change timer look and to reset scores if u feel ashame looking at it-->
+<body>
+    <section class="settings">
+        <h1>Settings</h1>
+        <span>Timer appearance:</span>
+        <div class="timer-style-options" role="group" aria-label="Timer appearance">
+            <button type="button" class="timer-style-option" data-timer-style="classic" aria-pressed="true">Classic</button>
+            <button type="button" class="timer-style-option" data-timer-style="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button id="reset-scores" type="button">Reset All Best Scores</button>
+        <button class="back-to-selection" type="button">Main Menu</button>
+    </section>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="../app.js"></script>
+
+</body>
+</html>
+
